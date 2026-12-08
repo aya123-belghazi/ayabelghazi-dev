@@ -18,60 +18,64 @@ interface ProjectsSectionProps {
 
 const projects: Project[] = [
   {
-    title: "AyAuto",
-    subtitle: "Plateforme automobile",
-    description: "Site vitrine pour une concession automobile avec catalogue dynamique, filtres de recherche et formulaire de contact.",
-    tags: ["WordPress", "WooCommerce", "PHP", "CSS"],
-    color: "from-blue-500 to-indigo-600",
-    accent: "bg-blue-500",
-    icon: "🚗",
-    link: "#",
-    features: [
-      "Catalogue de véhicules dynamique",
-      "Filtres de recherche",
-      "Formulaire de contact",
-    ],
-    images: [],
-  },
-  {
-    title: "Dar L'Hout",
-    subtitle: "Restaurant & Livraison",
-    description: "Site web de restaurant avec menu interactif, système de réservation en ligne et intégration livraison.",
-    tags: ["WordPress", "Elementor", "WooCommerce"],
-    color: "from-emerald-500 to-teal-600",
-    accent: "bg-emerald-500",
-    icon: "🐟",
-    link: "#",
-    features: [
-      "Menu interactif",
-      "Réservation en ligne",
-      "Intégration de la livraison",
-    ],
-    images: [],
-  },
-  {
-    title: "E-School",
-    subtitle: "Plateforme e-learning",
-    description: "Application éducative complète avec authentification, tableau de bord étudiant, cours en ligne et suivi de progression.",
-    tags: ["React", "Laravel", "MySQL", "Tailwind"],
-    color: "from-violet-500 to-purple-600",
+    title: "ERP Gestion Pédagogique",
+    subtitle: "Projet de fin d'études · ISMONTIC",
+    image: "/images/projet-eschool.png",
+    description:
+      "Plateforme web centralisée pour digitaliser la gestion pédagogique et administrative : notes, absences, emplois du temps et demandes, avec 4 espaces selon le rôle.",
+    tags: ["React", "Laravel", "MySQL", "Tailwind CSS", "REST API"],
+    // color: "from-violet-500 to-purple-600",
     accent: "bg-violet-500",
-    icon: "📚",
-    link: "#",
+    icon: "🎓",
+
+    // Dépôt vitrine public (le code source reste privé)
+    link: "https://github.com/aya123-belghazi/ISMONTIC-ERP-Vitrine",
+
+    // ── Contenu de la fenêtre « Voir détails » ──
+    context:
+      "Projet de fin d'études réalisé en équipe de trois pour l'ISMONTIC (ISTA NTIC Tanger). Les notes, absences, documents et demandes administratives étaient gérés de façon traditionnelle, ce qui faisait perdre du temps. La plateforme remplace ces démarches par un système centralisé, sécurisé et responsive, avec une API REST Laravel, une interface React, des maquettes Figma et un suivi Scrum sur Jira.",
+
     features: [
-      "Authentification",
-      "Tableau de bord étudiant",
-      "Cours en ligne",
-      "Suivi de progression",
+      "Visiteur : filières, staff, actualités, carte interactive, FAQ et chatbot",
+      "Visiteur : mode clair / sombre et formulaire de contact",
+      "Directeur : tableau de bord avec indicateurs clés et alertes automatiques",
+      "Directeur : planification, import Excel des emplois du temps et gestion des comptes et rôles",
+      "Responsable des stagiaires : suivi des absences, justificatifs et attestations avec rendez-vous",
+      "Statistiques d'absences avec export PDF / Excel et alerte de dépassement de seuil",
+      "Formateur : emploi du temps, appel avec liste automatique, retards et justificatifs",
+      "Formateur : saisie des notes par groupe, module et type d'évaluation",
+      "Stagiaire : tableau de bord avec notes, moyenne, taux de présence et prochains cours",
+      "Stagiaire : emploi du temps en PDF, documents, annonces et couverture médicale",
+      "Stagiaire : réclamations avec pièces jointes et demandes d'attestations",
+      "Accès centralisé aux ressources d'e-learning",
     ],
-    images: [],
+
+    contribution: [
+      "Conception de l'architecture de navigation : sitemap global et diagramme de flux",
+      "Création de la charte graphique de l'ISMONTIC (logo, couleurs, typographie)",
+      "Développement des pages Filières et Staff de l'espace visiteur",
+      "Développement des pages Documents et E-learning de l'espace stagiaire",
+      "Architecture des données mock pour développer l'interface avant l'API",
+      "Back-end Laravel : API des espaces Directeur et Responsable des stagiaires",
+      "Création des seeders et des squelettes de contrôleurs de l'API",
+      "Tests croisés de l'espace Formateur et préparation de la démo de soutenance",
+    ],
+
+    images: [
+      "/projects/erp/01-accueil.png",
+      "/projects/erp/07-faq-chatbot.png",
+      "/projects/erp/03-dashboard-admin.png",
+      "/projects/erp/08-admin-import-emploi-du-temps.png",
+      "/projects/erp/04-formateur-absences.png",
+      "/projects/erp/05-stagiaire-dashboard.png",
+    ],
   },
+ 
 ];
 
 // ── Projects Section ───────────────────────────────────────────────────────
 
 export default function ProjectsSection({ dark }: ProjectsSectionProps) {
-  // Projet dont on affiche les détails (null = fenêtre fermée)
   const [selected, setSelected] = useState<Project | null>(null);
 
   return (
@@ -96,13 +100,11 @@ export default function ProjectsSection({ dark }: ProjectsSectionProps) {
               key={project.title}
               project={project}
               dark={dark}
-              // Au clic sur « Voir détails », on mémorise le projet choisi
               onOpenDetails={setSelected}
             />
           ))}
         </div>
       </div>
-
       {/* Fenêtre de détails : affichée seulement quand `selected` n'est pas null */}
       <ProjectDetail
         project={selected}

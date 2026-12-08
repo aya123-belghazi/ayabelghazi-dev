@@ -5,27 +5,46 @@ import type { Project } from "./ProjectCard";
 // ── Types ──────────────────────────────────────────────────────────────────
 
 interface ProjectDetailProps {
-  project: Project | null; // null = la fenêtre est fermée
+  project: Project | null; 
   dark: boolean;
-  onClose: () => void;     // fonction du parent qui remet le projet sélectionné à null
+  onClose: () => void;     
 }
 
-// ── Project Detail (modal) ─────────────────────────────────────────────────
 
 export default function ProjectDetail({ project, dark, onClose }: ProjectDetailProps) {
+
+  const tagColors: Record<string, { light: string; dark: string }> = {
+  React: {
+    light: "bg-sky-50 text-sky-700 border-sky-200",
+    dark: "bg-sky-500/10 text-sky-400 border-sky-500/20",
+  },
+  Laravel: {
+    light: "bg-rose-50 text-rose-700 border-rose-200",
+    dark: "bg-rose-500/10 text-rose-400 border-rose-500/20",
+  },
+  MySQL: {
+    light: "bg-amber-50 text-amber-700 border-amber-200",
+    dark: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+  },
+  "Tailwind CSS": {
+    light: "bg-cyan-50 text-cyan-700 border-cyan-200",
+    dark: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
+  },
+  "REST API": {
+    light: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    dark: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+  },
+};
+const defaultTagColor = {
+  light: "bg-slate-50 text-slate-600 border-slate-200",
+  dark: "bg-[#0f1117] text-slate-400 border-[#2a2f42]",
+};
   // Index de l'image affichée dans la galerie
   const [current, setCurrent] = useState(0);
   const images = project?.images ?? [];
-
-  // Quand on ouvre un autre projet, on revient à la première image
   useEffect(() => {
     setCurrent(0);
   }, [project]);
-
-  // Quand la fenêtre est ouverte :
-  // - Échap ferme la fenêtre
-  // - flèches gauche/droite changent d'image
-  // - le scroll de la page derrière est bloqué
   useEffect(() => {
     if (!project) return;
 
@@ -59,6 +78,7 @@ export default function ProjectDetail({ project, dark, onClose }: ProjectDetailP
   const sectionTitle = `text-xs font-mono uppercase tracking-wider mb-3 ${dark ? "text-slate-500" : "text-slate-400"}`;
 
   return (
+
     // Fond sombre flouté : un clic dessus ferme la fenêtre
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
@@ -70,12 +90,12 @@ export default function ProjectDetail({ project, dark, onClose }: ProjectDetailP
       {/* Fenêtre : stopPropagation évite de la fermer quand on clique à l'intérieur */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border shadow-2xl ${text} ${dark ? "bg-[#1a1d27] border-[#2a2f42]" : "bg-white border-slate-100"}`}
+        className={`relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border shadow-2xl ${text} ${dark ? "bg-[#1a1d27] border-[#2a2f42]" : "bg-white border-slate-100"}`}
       >
         {/* ── En-tête avec le dégradé du projet ── */}
-        <div className={`relative bg-gradient-to-br ${project.color} px-6 py-8 flex items-center gap-4`}>
+        <div className={`relative bg-gradient-to-br px-6 py-8 flex items-center gap-4`}>
           <span className="text-4xl">{project.icon}</span>
-          <div className="text-white">
+          <div className="text-dark ">
             <p className="text-xs font-mono opacity-80">{project.subtitle}</p>
             <h2 className="text-2xl font-bold" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
               {project.title}
@@ -101,7 +121,7 @@ export default function ProjectDetail({ project, dark, onClose }: ProjectDetailP
             {images.length > 0 ? (
               <>
                 {/* Image principale */}
-                <div className={`relative aspect-video rounded-xl overflow-hidden border ${dark ? "border-[#2a2f42] bg-[#0f1117]" : "border-slate-200 bg-slate-50"}`}>
+                <div className={`cursor-pointer relative aspect-video rounded-xl overflow-hidden border ${dark ? "border-[#2a2f42] bg-[#0f1117]" : "border-slate-200 bg-slate-50"}`}>
                   <img
                     src={images[current]}
                     alt={`${project.title} — capture ${current + 1}`}
@@ -115,7 +135,7 @@ export default function ProjectDetail({ project, dark, onClose }: ProjectDetailP
                         type="button"
                         onClick={() => setCurrent((i) => (i - 1 + images.length) % images.length)}
                         aria-label="Image précédente"
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-colors"
+                        className="cursor-pointer absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-colors"
                       >
                         <ChevronLeft size={18} />
                       </button>
@@ -143,7 +163,7 @@ export default function ProjectDetail({ project, dark, onClose }: ProjectDetailP
                         type="button"
                         onClick={() => setCurrent(i)}
                         aria-label={`Afficher la capture ${i + 1}`}
-                        className={`shrink-0 w-20 h-14 rounded-lg overflow-hidden border-2 transition-all ${i === current ? "border-blue-500 opacity-100" : "border-transparent opacity-60 hover:opacity-100"}`}
+                        className={`cursor-pointer shrink-0 w-20 h-14 rounded-lg overflow-hidden border-2 transition-all ${i === current ? "border-blue-500 opacity-100" : "border-transparent opacity-60 hover:opacity-100"}`}
                       >
                         <img src={src} alt="" className="w-full h-full object-cover" />
                       </button>
@@ -153,7 +173,7 @@ export default function ProjectDetail({ project, dark, onClose }: ProjectDetailP
               </>
             ) : (
               // Aucune image fournie : on affiche un espace réservé
-              <div className={`aspect-video rounded-xl bg-gradient-to-br ${project.color} flex flex-col items-center justify-center text-white`}>
+              <div className={`aspect-video rounded-xl bg-gradient-to-br flex flex-col items-center justify-center text-white`}>
                 <span className="text-5xl mb-2">{project.icon}</span>
                 <p className="text-sm opacity-80">Captures d'écran à venir</p>
               </div>
@@ -189,19 +209,37 @@ export default function ProjectDetail({ project, dark, onClose }: ProjectDetailP
             </div>
           )}
 
+          {/* ── Ma contribution (projets d'équipe) ── */}
+          {project.contribution && project.contribution.length > 0 && (
+            <div>
+              <p className={sectionTitle}>Ma contribution</p>
+              <ul className="space-y-2">
+                {project.contribution.map((item) => (
+                  <li key={item} className={`flex items-start gap-2 text-sm ${muted}`}>
+                    <Check size={16} className="mt-0.5 shrink-0 text-blue-500" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* ── Technologies ── */}
           <div>
             <p className={sectionTitle}>Technologies</p>
             <div className="flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className={`px-2 py-0.5 rounded-md text-xs font-mono ${dark ? "bg-[#0f1117] text-slate-400 border border-[#2a2f42]" : "bg-slate-50 text-slate-600 border border-slate-200"}`}
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                >
-                  {tag}
-                </span>
-              ))}
+              {project.tags.map((tag) => {
+    const style = tagColors[tag] ?? defaultTagColor;
+    return (
+      <span
+        key={tag}
+        className={`px-2 py-0.5 rounded-md text-xs font-mono border ${dark ? style.dark : style.light}`}
+        style={{ fontFamily: "'JetBrains Mono', monospace" }}
+      >
+        {tag}
+      </span>
+    );
+  })}
             </div>
           </div>
 
