@@ -34,6 +34,18 @@ export default function ProjectDetail({ project, dark, onClose }: ProjectDetailP
     light: "bg-emerald-50 text-emerald-700 border-emerald-200",
     dark: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
   },
+    Redux: {
+    light: "bg-violet-50 text-violet-700 border-violet-200",
+    dark: "bg-violet-500/10 text-violet-400 border-violet-500/20",
+  },
+  CSS3: {
+    light: "bg-blue-50 text-blue-700 border-blue-200",
+    dark: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+  },
+  TypeScript: { 
+    light: "bg-blue-50 text-blue-700 border-blue-200",
+    dark: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+  },
 };
 const defaultTagColor = {
   light: "bg-slate-50 text-slate-600 border-slate-200",
@@ -125,7 +137,7 @@ const defaultTagColor = {
                   <img
                     src={images[current]}
                     alt={`${project.title} — capture ${current + 1}`}
-                    className="w-full h-full object-cover"
+                    className="w-5xl h-xl object-cover"
                   />
 
                   {/* Flèches et compteur : seulement s'il y a plusieurs images */}

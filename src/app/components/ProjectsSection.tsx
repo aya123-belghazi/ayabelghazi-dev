@@ -24,7 +24,6 @@ const projects: Project[] = [
     description:
       "Plateforme web centralisée pour digitaliser la gestion pédagogique et administrative : notes, absences, emplois du temps et demandes, avec 4 espaces selon le rôle.",
     tags: ["React", "Laravel", "MySQL", "Tailwind CSS", "REST API"],
-    // color: "from-violet-500 to-purple-600",
     accent: "bg-violet-500",
     icon: "🎓",
 
@@ -68,6 +67,49 @@ const projects: Project[] = [
       "/projects/erp/08-admin-import-emploi-du-temps.png",
       "/projects/erp/04-formateur-absences.png",
       "/projects/erp/05-stagiaire-dashboard.png",
+    ],
+  },
+   {
+    title: "iShop",
+    subtitle: "Application e-commerce · Projet personnel",
+    description:
+      "Boutique en ligne de produits Apple avec espace client et tableau de bord administrateur : catalogue filtrable, favoris, panier et gestion des commandes.",
+    tags: ["React", "Redux", "CSS3"],
+    accent: "bg-slate-700",
+    icon: "🛍️",
+    image: "/images/projet-ecommerce-react.png", // petite capture affichée dans la carte
+
+    // Dépôt vitrine public (le code source reste privé)
+    link: "https://github.com/aya123-belghazi/iShop-Vitrine",
+
+    context:
+      "Projet personnel réalisé en 2026 pour mettre en pratique React après son apprentissage. Application front-end sans back-end : les données sont simulées côté client et le paiement est simulé par une page de validation de commande.",
+
+    features: [
+      "Accueil avec carrousel et mode clair / sombre",
+      "Catalogue filtrable par catégorie, prix maximum et recherche",
+      "Aperçu rapide des produits, favoris et panier",
+      "Validation de commande avec paiement simulé",
+      "Connexion avec deux rôles : client et administrateur",
+      "Espace client : tableau de bord, commandes, adresses et informations personnelles",
+      "Espace admin : tableau de bord avec indicateurs et alertes (commandes en attente, ruptures de stock)",
+      "Espace admin : gestion des produits, des catégories et des commandes",
+      "Mise à jour du statut des commandes (en attente, expédiée, livrée, annulée)",
+    ],
+
+    contribution: [
+      "Projet réalisé seule, de la conception de l'interface au développement complet",
+      "Gestion de l'état global avec Redux",
+      "Deux espaces distincts selon le rôle : client et administrateur",
+    ],
+
+    images: [
+      "/projects/ishop/01-accueil.png",
+      "/projects/ishop/03-boutique.png",
+      "/projects/ishop/02-accueil-mode-sombre.png",
+      "/projects/ishop/06-espace-client.png",
+      "/projects/ishop/08-admin-dashboard.png",
+      "/projects/ishop/09-admin-produits.png",
     ],
   },
  
