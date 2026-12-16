@@ -46,6 +46,22 @@ export default function ProjectDetail({ project, dark, onClose }: ProjectDetailP
     light: "bg-blue-50 text-blue-700 border-blue-200",
     dark: "bg-blue-500/10 text-blue-400 border-blue-500/20",
   },
+  Python: {
+    light: "bg-yellow-50 text-yellow-700 border-yellow-200",
+    dark: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",
+  },
+  MongoDB: {
+    light: "bg-green-50 text-green-700 border-green-200",
+    dark: "bg-green-500/10 text-green-400 border-green-500/20",
+  },
+   HTML: {
+    light: "bg-orange-50 text-orange-700 border-orange-200",
+    dark: "bg-orange-500/10 text-orange-400 border-orange-500/20",  
+  },
+  PHP: {
+    light: "bg-purple-50 text-purple-700 border-purple-200",
+    dark: "bg-purple-500/10 text-purple-400 border-purple-500/20",
+  },
 };
 const defaultTagColor = {
   light: "bg-slate-50 text-slate-600 border-slate-200",
@@ -128,7 +144,7 @@ const defaultTagColor = {
         <div className="p-6 space-y-8">
           {/* ── Galerie d'images ── */}
           <div>
-            <p className={sectionTitle}>Galerie</p>
+            <p className={sectionTitle}>Gale  rie</p>
 
             {images.length > 0 ? (
               <>

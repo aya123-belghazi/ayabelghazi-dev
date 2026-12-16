@@ -112,6 +112,96 @@ const projects: Project[] = [
       "/projects/ishop/09-admin-produits.png",
     ],
   },
+  {
+    title: "MediCare",
+    subtitle: "Gestion de cabinet médical · Projet personnel",
+    description:
+      "Application de gestion de cabinet médical : patients, rendez-vous, consultations, ordonnances, facturation, pharmacie et laboratoire, avec accès sécurisé par rôle (JWT).",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Python", "MongoDB"],
+    accent: "bg-teal-500",
+    icon: "🩺",
+    image: "/projects/medicare/01-tableau-de-bord.png", // petite capture affichée dans la carte
+
+    // Dépôt vitrine public (le code source reste privé)
+    link: "https://github.com/aya123-belghazi/MediCare-Vitrine",
+
+    context:
+      "Projet personnel réalisé en 2026 pour appliquer React avec un back-end Python et une base de données NoSQL (MongoDB). L'application centralise la gestion d'un cabinet médical et protège l'accès aux données par authentification JWT et contrôle des rôles. Les données affichées sont fictives.",
+
+    features: [
+      "Tableau de bord avec indicateurs, graphique des rendez-vous et revenus, et répartition par spécialité",
+      "Gestion des patients et des médecins (recherche, filtres, statuts, disponibilité)",
+      "Rendez-vous en vue liste et en calendrier hebdomadaire",
+      "Consultation avec constantes vitales, alerte d'allergie, diagnostic et plan de traitement",
+      "Ordonnances avec détection des interactions médicamenteuses et signature électronique",
+      "Facturation : suivi des paiements, part de l'assurance et solde",
+      "Pharmacie : stock, alertes de stock bas et dates d'expiration",
+      "Laboratoire : demandes d'analyses et consultation des résultats",
+      "Authentification JWT avec trois rôles : Admin, Médecin et Réceptionniste",
+      "Accès refusé (erreur 403) aux ressources non autorisées pour le rôle",
+      "Mode clair / sombre et paramètres de notifications",
+    ],
+
+    contribution: [
+      "Projet réalisé seule, du front-end au back-end",
+      "Développement de l'API en Python avec une base de données MongoDB",
+      "Authentification JWT et contrôle d'accès par rôle",
+      "Interface React et TypeScript avec tableau de bord, graphiques et mode sombre",
+    ],
+
+    images: [
+      "/projects/medicare/01-tableau-de-bord.png",
+      "/projects/medicare/02-patients.png",
+      "/projects/medicare/06-consultation.png",
+      "/projects/medicare/07-ordonnances.png",
+      "/projects/medicare/08-facturation.png",
+      "/projects/medicare/09-pharmacie.png",
+    ],
+  },
+   {
+    title: "MonPortfolio",
+    subtitle: "Générateur de portfolios · Projet de fin de module PHP",
+    description:
+      "Application web pour créer, consulter, modifier et supprimer des portfolios en ligne, avec authentification, envoi d'image et export PDF. PHP et MySQL.",
+    tags: ["PHP", "MySQL", "HTML", "CSS3"],
+    accent: "bg-indigo-500",
+    icon: "🗂️",
+    image: "/projects/monportfolio/01-accueil.png", // petite capture affichée dans la carte
+
+    // Dépôt vitrine public (le code source reste privé)
+    link: "https://github.com/aya123-belghazi/MonPortfolio-Vitrine",
+
+    context:
+      "Projet pratique de fin de module d'apprentissage de PHP, réalisé en 2025. L'objectif : comprendre comment relier PHP à une base de données MySQL avec des relations entre les tables, et développer un CRUD complet avec authentification.",
+
+    features: [
+      "Inscription et connexion par nom d'utilisateur et mot de passe",
+      "Formulaire de création : profil, image, titre, à propos et compétences",
+      "Ajout de projets avec description, e-mail de contact, LinkedIn et GitHub",
+      "Liste des portfolios sous forme de cartes",
+      "Consultation détaillée d'un portfolio",
+      "Modification et suppression d'un portfolio",
+      "Envoi d'une image de profil (JPG, PNG, GIF)",
+      "Impression et enregistrement du portfolio en PDF",
+    ],
+
+    contribution: [
+      "Développement en PHP : authentification et CRUD complet",
+      "Conception de la base de données MySQL avec relations entre les tables",
+      "Gestion de l'envoi de fichiers (image de profil)",
+      "Création de l'interface en HTML et CSS",
+    ],
+
+    images: [
+      "/projects/monportfolio/01-accueil.png",
+      "/projects/monportfolio/02-connexion.png",
+      "/projects/monportfolio/03-creer-portfolio.png",
+      "/projects/monportfolio/04-creer-portfolio-suite.png",
+      "/projects/monportfolio/05-liste-portfolios.png",
+      "/projects/monportfolio/06-detail-portfolio.png",
+      "/projects/monportfolio/07-detail-contact-pdf.png",
+    ],
+  },
  
 ];
 
