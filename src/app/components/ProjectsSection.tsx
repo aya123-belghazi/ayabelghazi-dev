@@ -202,6 +202,54 @@ const projects: Project[] = [
       "/projects/monportfolio/07-detail-contact-pdf.png",
     ],
   },
+  {
+    title: "Dar L'Hout",
+    subtitle: "Site vitrine de restaurant · WordPress",
+    description:
+      "Site de restaurant à Tanger avec menu, réservation en ligne, contact et traduction automatique en plusieurs langues. WordPress et Elementor.",
+    tags: ["WordPress", "Elementor", "WPForms", "Yoast SEO"],
+    accent: "bg-sky-500",
+    icon: "🐟",
+    image: "/projects/darlhout/01-accueil.png", // petite capture affichée dans la carte
+
+    // Dépôt vitrine public (les fichiers du site restent privés)
+    link: "https://github.com/aya123-belghazi/DarLHout-Vitrine",
+
+    context:
+      "Site vitrine d'un restaurant de poissons et fruits de mer à Tanger. Le design est entièrement créé sur mesure avec Elementor, sans coder en PHP ni en HTML. Le site compte 6 pages (accueil, à propos, menu, réservation, confirmation, contact) et permet de réserver une table en ligne.",
+
+    features: [
+      "6 pages : accueil, à propos, menu, réservation, confirmation et contact",
+      "Design sur mesure avec Elementor",
+      "Site multilingue avec traduction automatique (français, arabe, anglais et autres langues)",
+      "Réservation en ligne avec page de confirmation et enregistrement des réservations en base de données",
+      "Bouton WhatsApp flottant pour réserver ou commander rapidement",
+      "Page contact avec carte, horaires, réseaux sociaux et formulaire",
+      "Référencement optimisé avec Yoast SEO",
+      "Sécurité et sauvegardes avec Wordfence et UpdraftPlus",
+      "Performance optimisée avec WP-Optimize",
+    ],
+
+    contribution: [
+      "Conception et création du site avec WordPress et Elementor",
+      "Mise en place des formulaires de réservation et de contact (WPForms et WPFormsDB)",
+      "Site multilingue avec GTranslate et bouton WhatsApp avec Joinchat",
+      "Sécurité, sauvegardes, performance et référencement du site",
+    ],
+
+    images: [
+      "/projects/darlhout/01-accueil.png",
+      "/projects/darlhout/02-accueil-anglais.png",
+      "/projects/darlhout/03-selecteur-langues.png",
+      "/projects/darlhout/04-a-propos.png",
+      "/projects/darlhout/05-menu.png",
+      "/projects/darlhout/06-reservation-formulaire.png",
+      "/projects/darlhout/07-reservation-confirmee.png",
+      "/projects/darlhout/08-contact-carte-horaires.png",
+      "/projects/darlhout/09-contact-formulaire.png",
+      "/projects/darlhout/10-whatsapp-joinchat.png",
+    ],
+  },
  
 ];
 

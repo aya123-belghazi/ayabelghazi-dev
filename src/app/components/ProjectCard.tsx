@@ -78,6 +78,22 @@ export default function ProjectCard({ project, dark, onOpenDetails }: ProjectCar
     light: "bg-purple-50 text-purple-700 border-purple-200",
     dark: "bg-purple-500/10 text-purple-400 border-purple-500/20",
   },
+  WordPress: {
+    light: "bg-blue-50 text-blue-700 border-blue-200",
+    dark: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+  },
+  Elementor: {
+    light: "bg-pink-50 text-pink-700 border-pink-200",
+    dark: "bg-pink-500/10 text-pink-400 border-pink-500/20",
+  },
+  "WPForms": {
+    light: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    dark: "bg-indigo-500/10 text-indigo-400 border-indigo-500/20",
+  },
+  "Yoast SEO": {
+    light: "bg-green-50 text-green-700 border-green-200",
+    dark: "bg-green-500/10 text-green-400 border-green-500/20",
+  },  
   };
 
 
