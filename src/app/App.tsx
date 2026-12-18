@@ -7,6 +7,7 @@ import AboutSection from "./components/AboutSection";
 import SkillsSection from "./components/SkillsSection";
 import ProjectsSection from "./components/ProjectsSection";
 import ContactSection from "./components/ContactSection";
+import CertificationsSection from "./components/CertificationsSection";
 
 export default function App() {
   const [dark, setDark] = useState(false);
@@ -27,6 +28,7 @@ export default function App() {
       <AboutSection dark={dark} />
       <SkillsSection dark={dark} />
       <ProjectsSection dark={dark} />
+      <CertificationsSection dark={dark} />
       <ContactSection dark={dark} />
 
       {/* ── Footer (on le sortira dans Footer.tsx plus tard si tu veux) ── */}
