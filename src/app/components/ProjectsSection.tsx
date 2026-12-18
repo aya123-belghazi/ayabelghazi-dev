@@ -69,6 +69,55 @@ const projects: Project[] = [
       "/projects/erp/05-stagiaire-dashboard.png",
     ],
   },
+  {
+    title: "RentFlow Pro",
+    subtitle: "SaaS de location de voitures · Projet de stage",
+    description:
+      "Plateforme SaaS pour agences de location : site vitrine, gestion des collaborateurs, rôles et permissions, contrats PDF avec signature électronique et éditeur visuel de contrats.",
+    tags: ["React", "Tailwind CSS", "Laravel", "MySQL"],
+    accent: "bg-blue-600",
+    icon: "🚗",
+    image: "/projects/rentflowpro/01-accueil.png", // petite capture affichée dans la carte
+
+    // Dépôt vitrine public (le code source reste privé)
+    link: "https://github.com/aya123-belghazi/RentFlowPro-Vitrine",
+
+    context:
+      "Projet réalisé pendant mon stage de fin de formation à l'agence digitale Crafters (Tanger), du 27 avril au 27 mai 2026, à distance. RentFlow Pro centralise la gestion d'une agence de location de voitures dans une application API-First : interface React, API REST Laravel et base de données MySQL de 31 tables. Les données affichées sont des données de test.",
+
+    features: [
+      "Site vitrine public avec avantages de l'agence et formulaire de contact",
+      "Authentification sécurisée par jetons (Laravel Sanctum)",
+      "Contrôle d'accès par rôles et permissions (RBAC) avec menu adapté au profil",
+      "Interface d'administration des rôles : audit des privilèges, création et édition de rôles",
+      "Gestion des collaborateurs : filtres, statuts, archives et documents numérisés",
+      "Contrats de location filtrables par type et par statut",
+      "Génération du contrat en PDF, envoi par e-mail ou WhatsApp",
+      "Signature électronique sur écran tactile",
+      "Contract Builder : éditeur glisser-déposer avec variables dynamiques",
+    ],
+
+    contribution: [
+      "Site vitrine public : accueil, à propos, contact et avantages",
+      "Gestion des collaborateurs : liste, ajout, modification, archivage et fiche détaillée",
+      "Rôles et permissions : Spatie Laravel Permission, API de gestion et protection des routes",
+      "Gestion des contrats : liste, détail, génération PDF, envoi par e-mail et historique",
+      "Contract Builder : modèles de contrats, éditeur glisser-déposer et API de sauvegarde",
+    ],
+
+    images: [
+      "/projects/rentflowpro/01-accueil.png",
+      "/projects/rentflowpro/03-connexion.png",
+      "/projects/rentflowpro/04-dashboard-super-admin.png",
+      "/projects/rentflowpro/05-dashboard-agent-commercial.png",
+      "/projects/rentflowpro/06-collaborateurs.png",
+      "/projects/rentflowpro/08-roles-privileges.png",
+      "/projects/rentflowpro/09-contract-builder.png",
+      "/projects/rentflowpro/10-contrats-location.png",
+      "/projects/rentflowpro/11-detail-contrat.png",
+      "/projects/rentflowpro/13-contrat-pdf.png",
+    ],
+  },
    {
     title: "iShop",
     subtitle: "Application e-commerce · Projet personnel",
