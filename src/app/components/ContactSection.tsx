@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Github, Linkedin, Mail, Send } from "lucide-react";
+import { Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -7,30 +7,70 @@ interface ContactSectionProps {
   dark: boolean;
 }
 
-// ── Données ────────────────────────────────────────────────────────────────
+type SendStatus = "idle" | "sending" | "sent" | "error";
+
+// ── Coordonnées (à modifier ici uniquement) ────────────────────────────────
+
+const EMAIL = "ayabelghazi263@gmail.com";
+const PHONE_LABEL = "+212 6 09 67 49 45";
+const PHONE_LINK = "tel:+212609674945";
+const LOCATION = "Tanger, Maroc";
+
+// Service d'envoi du formulaire (voir les explications) :
+// l'adresse est lue dans le fichier .env : VITE_FORM_ENDPOINT=https://formspree.io/f/xxxxxxxx
+// Sans cette variable, le bouton ouvre la messagerie du visiteur avec le message pré-rempli.
+const FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT as string | undefined;
 
 const socialLinks = [
-  { icon: <Github size={18} />, label: "GitHub", href: "#" },
-  { icon: <Linkedin size={18} />, label: "LinkedIn", href: "#" },
+  { icon: <Github size={18} />, label: "GitHub", href: "https://github.com/aya123-belghazi" },
+  { icon: <Linkedin size={18} />, label: "LinkedIn", href: "https://www.linkedin.com/in/aya-belghazi/" },
 ];
 
 // ── Contact Section ────────────────────────────────────────────────────────
 
 export default function ContactSection({ dark }: ContactSectionProps) {
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
-  const [formSent, setFormSent] = useState(false);
+  const [honeypot, setHoneypot] = useState(""); // champ piège pour les robots (invisible)
+  const [status, setStatus] = useState<SendStatus>("idle");
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setFormSent(true);
-    setTimeout(() => setFormSent(false), 3500);
-    setFormState({ name: "", email: "", message: "" });
+    if (honeypot) return; // un robot a rempli le champ caché : on ignore
+    setStatus("sending");
+
+    try {
+      if (FORM_ENDPOINT) {
+        // Envoi réel via le service configuré (Formspree)
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(formState),
+        });
+        if (!res.ok) throw new Error("Envoi refusé");
+      } else {
+        // Aucun service configuré : on ouvre la messagerie avec le message pré-rempli
+        const subject = encodeURIComponent(`Contact portfolio — ${formState.name}`);
+        const body = encodeURIComponent(`${formState.message}\n\n${formState.name} (${formState.email})`);
+        window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+      }
+
+      setStatus("sent");
+      setFormState({ name: "", email: "", message: "" });
+      setTimeout(() => setStatus("idle"), 5000);
+    } catch {
+      setStatus("error");
+    }
   };
 
   // Classes communes aux champs du formulaire
   const fieldClass = `w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all ${dark ? "bg-[#0f1117] border-[#2a2f42] text-slate-200 placeholder-slate-600 focus:border-blue-600" : "bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-blue-400"} focus:ring-2 focus:ring-blue-500/20`;
 
   const labelClass = `block text-xs font-semibold mb-1.5 ${dark ? "text-slate-400" : "text-slate-600"}`;
+
+  // Classes d'une ligne de coordonnées (email, téléphone)
+  const rowClass = `flex items-center gap-3 text-sm ${dark ? "text-slate-300 hover:text-blue-400" : "text-slate-700 hover:text-blue-600"} transition-colors`;
+  const iconBoxClass = `w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${dark ? "bg-[#0f1117] border border-[#2a2f42]" : "bg-slate-50 border border-slate-200"}`;
+  const iconClass = dark ? "text-blue-400" : "text-blue-500";
 
   return (
     <section id="contact" className={`py-24 px-6 ${dark ? "bg-[#1a1d27]" : "bg-white"}`}>
@@ -41,7 +81,7 @@ export default function ContactSection({ dark }: ContactSectionProps) {
             className={`font-mono text-xs uppercase tracking-widest mb-3 ${dark ? "text-blue-400" : "text-blue-600"}`}
             style={{ fontFamily: "'JetBrains Mono', monospace" }}
           >
-            04 — Contact
+            05 — Contact
           </p>
           <h2 className="text-3xl md:text-4xl font-bold" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
             Travaillons ensemble
@@ -53,19 +93,31 @@ export default function ContactSection({ dark }: ContactSectionProps) {
           {/* Left: info */}
           <div>
             <p className={`text-base leading-relaxed mb-8 ${dark ? "text-slate-400" : "text-slate-600"}`}>
-              Je suis actuellement à la recherche d'opportunités de stage ou d'alternance. N'hésitez pas à me contacter pour discuter de vos projets ou de collaborations.
+              Je suis actuellement à la recherche d'un stage ou d'un emploi en développement web Full Stack. N'hésitez pas à me contacter pour discuter de vos projets ou d'une collaboration.
             </p>
 
             <div className="space-y-4">
-              <a
-                href="mailto:aya.belghazi@example.com"
-                className={`flex items-center gap-3 text-sm group ${dark ? "text-slate-300 hover:text-blue-400" : "text-slate-700 hover:text-blue-600"} transition-colors`}
-              >
-                <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${dark ? "bg-[#0f1117] border border-[#2a2f42]" : "bg-slate-50 border border-slate-200"}`}>
-                  <Mail size={16} className={dark ? "text-blue-400" : "text-blue-500"} />
+              <a href={`mailto:${EMAIL}`} className={rowClass}>
+                <div className={iconBoxClass}>
+                  <Mail size={16} className={iconClass} />
                 </div>
-                aya.belghazi@example.com
+                {EMAIL}
               </a>
+
+              {/* Supprime ce bloc si tu ne veux pas afficher ton numéro publiquement */}
+              <a href={PHONE_LINK} className={rowClass}>
+                <div className={iconBoxClass}>
+                  <Phone size={16} className={iconClass} />
+                </div>
+                {PHONE_LABEL}
+              </a>
+
+              <div className={`flex items-center gap-3 text-sm ${dark ? "text-slate-300" : "text-slate-700"}`}>
+                <div className={iconBoxClass}>
+                  <MapPin size={16} className={iconClass} />
+                </div>
+                {LOCATION}
+              </div>
 
               {/* Social links */}
               <div className="flex gap-3 pt-2">
@@ -73,6 +125,8 @@ export default function ContactSection({ dark }: ContactSectionProps) {
                   <a
                     key={s.label}
                     href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={s.label}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border transition-all ${dark ? "border-[#2a2f42] bg-[#0f1117] text-slate-300 hover:border-blue-700 hover:text-blue-400" : "border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 hover:text-blue-600"}`}
                   >
@@ -86,11 +140,21 @@ export default function ContactSection({ dark }: ContactSectionProps) {
 
           {/* Right: form */}
           <form onSubmit={handleFormSubmit} className="space-y-4">
-            {formSent && (
-              <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 text-sm flex items-center gap-2">
-                <span>✓</span> Message envoyé avec succès !
-              </div>
-            )}
+            {/* Messages d'état : succès ou erreur */}
+            <div aria-live="polite">
+              {status === "sent" && (
+                <div className={`p-4 rounded-xl border text-sm flex items-center gap-2 ${dark ? "bg-emerald-950/30 border-emerald-800 text-emerald-400" : "bg-emerald-50 border-emerald-200 text-emerald-700"}`}>
+                  <span>✓</span>
+                  {FORM_ENDPOINT ? "Message envoyé avec succès !" : "Votre messagerie s'ouvre pour envoyer le message."}
+                </div>
+              )}
+              {status === "error" && (
+                <div className={`p-4 rounded-xl border text-sm ${dark ? "bg-red-950/30 border-red-800 text-red-400" : "bg-red-50 border-red-200 text-red-700"}`}>
+                  L'envoi a échoué. Réessayez ou écrivez-moi directement à{" "}
+                  <a href={`mailto:${EMAIL}`} className="underline font-semibold">{EMAIL}</a>.
+                </div>
+              )}
+            </div>
 
             <div>
               <label htmlFor="contact-name" className={labelClass} style={{ fontFamily: "'JetBrains Mono', monospace" }}>
@@ -137,12 +201,26 @@ export default function ContactSection({ dark }: ContactSectionProps) {
               />
             </div>
 
+            {/* Champ piège invisible : seuls les robots le remplissent */}
+            <div className="absolute -left-[9999px]" aria-hidden="true">
+              <label htmlFor="contact-website">Ne pas remplir</label>
+              <input
+                id="contact-website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
+
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-all"
+              disabled={status === "sending"}
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-all"
             >
-              <Send size={15} />
-              Envoyer le message
+              {status === "sending" ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
+              {status === "sending" ? "Envoi en cours..." : "Envoyer le message"}
             </button>
           </form>
         </div>

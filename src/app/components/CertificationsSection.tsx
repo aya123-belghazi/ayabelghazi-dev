@@ -221,11 +221,11 @@ export default function CertificationsSection({ dark }: CertificationsSectionPro
                 )}
 
                 {/* Actions */}
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+                <div className="  mt-5 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
                   <button
                     type="button"
                     onClick={() => setOpenIndex(index)}
-                    className={`inline-flex items-center gap-2 text-sm font-semibold transition-colors ${dark ? "text-violet-400 hover:text-violet-300" : "text-violet-600 hover:text-violet-700"}`}
+                    className={`cursor-pointer inline-flex items-center gap-2 text-sm font-semibold transition-colors ${dark ? "text-violet-400 hover:text-violet-300" : "text-violet-600 hover:text-violet-700"}`}
                   >
                     <ZoomIn size={14} />
                     Voir le certificat
@@ -236,7 +236,7 @@ export default function CertificationsSection({ dark }: CertificationsSectionPro
                       href={cert.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-2 text-sm font-semibold transition-colors ${dark ? "text-blue-400 hover:text-blue-300" : "text-blue-600 hover:text-blue-700"}`}
+                      className={`cursor-pointer inline-flex items-center gap-2 text-sm font-semibold transition-colors ${dark ? "text-blue-400 hover:text-blue-300" : "text-blue-600 hover:text-blue-700"}`}
                     >
                       <BadgeCheck size={14} />
                       Vérifier
