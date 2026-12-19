@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Check, Copy, Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
+import { SITE } from "./siteInfo";
+import { useCopyToClipboard } from "./useCopyToClipboard";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -9,12 +11,12 @@ interface ContactSectionProps {
 
 type SendStatus = "idle" | "sending" | "sent" | "error";
 
-// ── Coordonnées (à modifier ici uniquement) ────────────────────────────────
+// ── Coordonnées (elles viennent de siteInfo.ts) ────────────────────────────
 
-const EMAIL = "ayabelghazi263@gmail.com";
-const PHONE_LABEL = "+212 6 09 67 49 45";
-const PHONE_LINK = "tel:+212609674945";
-const LOCATION = "Tanger, Maroc";
+const EMAIL = SITE.email;
+const PHONE_LABEL = SITE.phoneLabel;
+const PHONE_LINK = SITE.phoneLink;
+const LOCATION = SITE.location;
 
 // Service d'envoi du formulaire (voir les explications) :
 // l'adresse est lue dans le fichier .env : VITE_FORM_ENDPOINT=https://formspree.io/f/xxxxxxxx
@@ -22,8 +24,8 @@ const LOCATION = "Tanger, Maroc";
 const FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT as string | undefined;
 
 const socialLinks = [
-  { icon: <Github size={18} />, label: "GitHub", href: "https://github.com/aya123-belghazi" },
-  { icon: <Linkedin size={18} />, label: "LinkedIn", href: "https://www.linkedin.com/in/aya-belghazi/" },
+  { icon: <Github size={18} />, label: "GitHub", href: SITE.github },
+  { icon: <Linkedin size={18} />, label: "LinkedIn", href: SITE.linkedin },
 ];
 
 // ── Contact Section ────────────────────────────────────────────────────────
@@ -32,6 +34,7 @@ export default function ContactSection({ dark }: ContactSectionProps) {
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [honeypot, setHoneypot] = useState(""); // champ piège pour les robots (invisible)
   const [status, setStatus] = useState<SendStatus>("idle");
+  const { copied, copy } = useCopyToClipboard();
 
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -97,12 +100,24 @@ export default function ContactSection({ dark }: ContactSectionProps) {
             </p>
 
             <div className="space-y-4">
-              <a href={`mailto:${EMAIL}`} className={rowClass}>
-                <div className={iconBoxClass}>
-                  <Mail size={16} className={iconClass} />
-                </div>
-                {EMAIL}
-              </a>
+              {/* E-mail : lien + bouton « Copier » (utile si aucune messagerie ne s'ouvre) */}
+              <div className="flex flex-wrap items-center gap-3">
+                <a href={`mailto:${EMAIL}`} className={rowClass}>
+                  <div className={iconBoxClass}>
+                    <Mail size={16} className={iconClass} />
+                  </div>
+                  {EMAIL}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => copy(EMAIL)}
+                  aria-label="Copier l'adresse e-mail"
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${dark ? "border-[#2a2f42] text-slate-400 hover:text-blue-400 hover:border-blue-700" : "border-slate-200 text-slate-500 hover:text-blue-600 hover:border-blue-300"}`}
+                >
+                  {copied ? <Check size={13} /> : <Copy size={13} />}
+                  {copied ? "Copié !" : "Copier"}
+                </button>
+              </div>
 
               {/* Supprime ce bloc si tu ne veux pas afficher ton numéro publiquement */}
               <a href={PHONE_LINK} className={rowClass}>
@@ -145,7 +160,7 @@ export default function ContactSection({ dark }: ContactSectionProps) {
               {status === "sent" && (
                 <div className={`p-4 rounded-xl border text-sm flex items-center gap-2 ${dark ? "bg-emerald-950/30 border-emerald-800 text-emerald-400" : "bg-emerald-50 border-emerald-200 text-emerald-700"}`}>
                   <span>✓</span>
-                  {FORM_ENDPOINT ? "Message envoyé avec succès !" : "Votre messagerie s'ouvre pour envoyer le message."}
+                  {FORM_ENDPOINT ? "Message envoyé avec succès !" : `Si votre messagerie ne s'ouvre pas, écrivez-moi à ${EMAIL}.`}
                 </div>
               )}
               {status === "error" && (

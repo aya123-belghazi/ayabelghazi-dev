@@ -30,10 +30,6 @@ interface ProjectCardProps {
 // ── Project Card ───────────────────────────────────────────────────────────
 
 export default function ProjectCard({ project, dark, onOpenDetails }: ProjectCardProps) {
-
-
-
-
   return (
     <div
       className={`group flex flex-col rounded-2xl border overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 ${dark ? "border-[#2a2f42] bg-[#1a1d27]" : "border-slate-100 bg-white"}`}>
@@ -78,7 +74,7 @@ export default function ProjectCard({ project, dark, onOpenDetails }: ProjectCar
             </span>
           ))}
         </div>
-</div>
+
         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
           {/* Lien vers le code GitHub */}
           <a
@@ -96,7 +92,7 @@ export default function ProjectCard({ project, dark, onOpenDetails }: ProjectCar
             <button
               type="button"
               onClick={() => onOpenDetails(project)}
-              className={` cursor-pointer inline-flex items-center gap-2 text-sm font-semibold transition-colors ${dark ? "text-violet-400 hover:text-violet-300" : "text-violet-600 hover:text-violet-700"}`}
+              className={`cursor-pointer inline-flex items-center gap-2 text-sm font-semibold transition-colors ${dark ? "text-violet-400 hover:text-violet-300" : "text-violet-600 hover:text-violet-700"}`}
             >
               <Images size={14} />
               Voir détails
@@ -104,7 +100,7 @@ export default function ProjectCard({ project, dark, onOpenDetails }: ProjectCar
           )}
         </div>
       </div>
-   
+   </div>
 
   );
 }
