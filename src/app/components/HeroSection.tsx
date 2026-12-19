@@ -1,4 +1,6 @@
-import { ExternalLink, Code2, ChevronDown, Monitor } from "lucide-react";
+import { Download, Code2, ChevronDown, Monitor } from "lucide-react";
+import { projects } from "./projectsData";
+import { certifications } from "./certificationsData";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -8,10 +10,26 @@ interface HeroSectionProps {
 
 // ── Données ────────────────────────────────────────────────────────────────
 
+// Lien du CV : mets le fichier PDF dans le dossier public/ puis écris son chemin ici
+// (ex. "/Aya-BELGHAZI-CV.pdf"). Tant que cette valeur est vide, le bouton n'est pas affiché.
+const CV_URL = "";
+
+// Compte les technologies différentes utilisées dans les projets (CSS3 = CSS, HTML5 = HTML…)
+const TECH_ALIASES: Record<string, string> = { css3: "css", html5: "html", reactjs: "react" };
+const technologiesCount = new Set(
+  projects.flatMap((p) =>
+    p.tags.map((t) => {
+      const key = t.toLowerCase().replace(/[\s.\-_]/g, "");
+      return TECH_ALIASES[key] ?? key;
+    })
+  )
+).size;
+
+// Les chiffres se mettent à jour tout seuls quand tu ajoutes un projet ou une certification
 const stats = [
-  { label: "Projets réalisés", value: "3+" },
-  { label: "Technologies", value: "7+" },
-  { label: "Mois de stage", value: "6" },
+  { label: "Projets réalisés", value: String(projects.length) },
+  { label: "Certifications", value: String(certifications.length) },
+  { label: "Technologies", value: String(technologiesCount) },
 ];
 
 // ── Abstract Tech Illustration ─────────────────────────────────────────────
@@ -78,7 +96,7 @@ export default function HeroSection({ dark }: HeroSectionProps) {
             style={{ fontFamily: "'JetBrains Mono', monospace" }}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Disponible pour stage / alternance
+            Disponible pour stage / emploi
           </div>
 
           <h1
@@ -107,13 +125,18 @@ export default function HeroSection({ dark }: HeroSectionProps) {
               <Monitor size={16} />
               Voir les Projets
             </a>
-            <a
-              href="#"
-              className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm border transition-all ${dark ? "border-[#2a2f42] text-slate-200 hover:bg-[#1a1d27]" : "border-slate-200 text-slate-700 hover:bg-slate-50"}`}
-            >
-              <ExternalLink size={16} />
-              Télécharger CV
-            </a>
+            {CV_URL && (
+              <a
+                href={CV_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm border transition-all ${dark ? "border-[#2a2f42] text-slate-200 hover:bg-[#1a1d27]" : "border-slate-200 text-slate-700 hover:bg-slate-50"}`}
+              >
+                <Download size={16} />
+                Télécharger CV
+              </a>
+            )}
           </div>
 
           {/* Stats row */}

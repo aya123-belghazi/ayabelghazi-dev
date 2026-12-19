@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import Logo from "./Logo";
+import { NAV_LINKS } from "./siteInfo";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -11,15 +12,10 @@ interface HeaderProps {
 
 // ── Données de navigation ──────────────────────────────────────────────────
 
-const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Stack", href: "#stack" },
-  { label: "Projects", href: "#projects" },
-  {label: "Certifications", href: "#certifications" },
-  { label: "Contact", href: "#contact" },
-];
+// Les liens viennent de NAV_LINKS (siteInfo.ts) : ajouter une section là-bas met le menu à jour.
+const navLinks = NAV_LINKS.map((l) => ({ label: l.label, href: `#${l.id}` }));
 
-const sectionIds = ["hero", "about", "stack", "projects", "contact"];
+const sectionIds = ["hero", ...NAV_LINKS.map((l) => l.id)];
 
 // ── Dark Mode Toggle ───────────────────────────────────────────────────────
 
@@ -49,23 +45,33 @@ export default function Header({ dark, toggleTheme }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
 
-  // Détecte la section visible pour surligner le lien actif
+  // Détecte la section en cours de lecture pour surligner le lien actif.
+  // On regarde quelle section a dépassé une « ligne de lecture » située sous le header :
+  // cela marche aussi pour les sections très hautes (projets, certifications).
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActiveSection(e.target.id);
-        });
-      },
-      { threshold: 0.4 }
-    );
+    const READING_LINE = 120; // en pixels depuis le haut de l'écran
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    const update = () => {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveSection(sectionIds[sectionIds.length - 1]);
+        return;
+      }
+      let current = sectionIds[0];
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= READING_LINE) current = id;
+      }
+      setActiveSection(current);
+    };
 
-    return () => observer.disconnect();
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   return (

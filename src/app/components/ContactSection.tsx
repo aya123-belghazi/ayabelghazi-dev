@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Check, Copy, Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
-import { SITE } from "./siteInfo";
+import { SITE, sectionNumber } from "./siteInfo";
 import { useCopyToClipboard } from "./useCopyToClipboard";
 
 // ── Types ──────────────────────────────────────────────────────────────────
@@ -84,7 +84,7 @@ export default function ContactSection({ dark }: ContactSectionProps) {
             className={`font-mono text-xs uppercase tracking-widest mb-3 ${dark ? "text-blue-400" : "text-blue-600"}`}
             style={{ fontFamily: "'JetBrains Mono', monospace" }}
           >
-            05 — Contact
+            {sectionNumber("contact")} — Contact
           </p>
           <h2 className="text-3xl md:text-4xl font-bold" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
             Travaillons ensemble
