@@ -1,4 +1,4 @@
-import { Download, Code2, ChevronDown, Monitor } from "lucide-react";
+import { Eye, Code2, ChevronDown, Monitor } from "lucide-react";
 import { projects } from "./projectsData";
 import { certifications } from "./certificationsData";
 
@@ -11,8 +11,8 @@ interface HeroSectionProps {
 // ── Données ────────────────────────────────────────────────────────────────
 
 // Lien du CV : mets le fichier PDF dans le dossier public/ puis écris son chemin ici
-// (ex. "/Aya-BELGHAZI-CV.pdf"). Tant que cette valeur est vide, le bouton n'est pas affiché.
-const CV_URL = "";
+// (ex. "/public/CV-Aya-BELGHAZI.pdf"). Tant que cette valeur est vide, le bouton n'est pas affiché. Le clic ouvre le CV dans un nouvel onglet.
+const CV_URL = "/public/CV-Aya-BELGHAZI.pdf";
 
 // Compte les technologies différentes utilisées dans les projets (CSS3 = CSS, HTML5 = HTML…)
 const TECH_ALIASES: Record<string, string> = { css3: "css", html5: "html", reactjs: "react" };
@@ -133,8 +133,8 @@ export default function HeroSection({ dark }: HeroSectionProps) {
                 download
                 className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm border transition-all ${dark ? "border-[#2a2f42] text-slate-200 hover:bg-[#1a1d27]" : "border-slate-200 text-slate-700 hover:bg-slate-50"}`}
               >
-                <Download size={16} />
-                Télécharger CV
+                <Eye size={16} />
+                Voir mon CV
               </a>
             )}
           </div>
