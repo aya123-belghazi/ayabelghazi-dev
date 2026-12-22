@@ -7,58 +7,7 @@ interface AboutSectionProps {
 }
 
 // ── Données ────────────────────────────────────────────────────────────────
-// Parcours de Aya BELGHAZI : formations + projets, du plus récent au plus ancien
-// const timeline = [
-//   // ── Formation actuelle ──
-//   {
-//     year: "2024–2026",
-//     role: "Technicienne Spécialisée en Développement Informatique (option Full Stack)",
-//     org: "OFPPT ISTA NTIC, Tanger",
-//     color: "bg-blue-500",
-//   },
 
-//   // ── Projets 2025–2026 ──
-//   {
-//     year: "2025–2026",
-//     role: "Plateforme de gestion d'établissement",
-//     org: "Notes, absences, emplois du temps · Dashboards statistiques · Dark/Light mode · Chatbot FAQ",
-//     color: "bg-violet-500",
-//   },
-//   {
-//     year: "2025–2026",
-//     role: "Application web de gestion locative (SaaS)",
-//     org: "React.js, Laravel, MySQL",
-//     color: "bg-indigo-500",
-//   },
-
-//   // ── Projets 2023–2024 ──
-//   {
-//     year: "2023–2024",
-//     role: "Application e-commerce",
-//     org: "React.js, Redux",
-//     color: "bg-emerald-500",
-//   },
-//   {
-//     year: "2023–2024",
-//     role: "Site web dynamique de génération de portfolios",
-//     org: "PHP, MySQL",
-//     color: "bg-amber-500",
-//   },
-
-//   // ── Parcours scolaire ──
-//   {
-//     year: "2023–2024",
-//     role: "Baccalauréat Sciences de la Vie et de la Terre (candidate libre)",
-//     org: "Baccalauréat libre",
-//     color: "bg-slate-400",
-//   },
-//   {
-//     year: "2022–2023",
-//     role: "Baccalauréat Sciences Physiques",
-//     org: "Lycée Abi El Abbas Sebti, Tanger",
-//     color: "bg-slate-400",
-//   },
-// ];
 const timeline = [
   // ── Formation ──
   {
