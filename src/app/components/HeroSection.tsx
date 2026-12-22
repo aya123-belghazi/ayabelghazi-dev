@@ -130,7 +130,6 @@ export default function HeroSection({ dark }: HeroSectionProps) {
                 href={CV_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                download
                 className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm border transition-all ${dark ? "border-[#2a2f42] text-slate-200 hover:bg-[#1a1d27]" : "border-slate-200 text-slate-700 hover:bg-slate-50"}`}
               >
                 <Eye size={16} />
